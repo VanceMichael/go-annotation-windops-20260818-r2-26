@@ -66,18 +66,12 @@ var evaluators = map[string]func(policy.Context) (policy.Result, error){
 	"AuditBelongsToTransaction":       policy.EvaluateAuditBelongsToTransaction,
 	"AuditSequenceIsStable":           policy.EvaluateAuditSequenceIsStable,
 	"TenantBoundaryIsPreserved":       policy.EvaluateTenantBoundaryIsPreserved,
-	"ContextDeadlineIsForwarded": func(ctx policy.Context) (policy.Result, error) {
-		result, err := policy.EvaluateContextDeadlineIsForwarded(ctx)
-		if err != nil {
-			return policy.Result{}, err
-		}
-		return result, nil
-	},
-	"RepositoryResultIsIsolated":     policy.EvaluateRepositoryResultIsIsolated,
-	"RecoveredMetadataIsInitialized": policy.EvaluateRecoveredMetadataIsInitialized,
-	"WorkerStopsOnCancellation":      policy.EvaluateWorkerStopsOnCancellation,
-	"ResourceReleaseIsReported":      policy.EvaluateResourceReleaseIsReported,
-	"DispatchPriorityIsStable":       policy.EvaluateDispatchPriorityIsStable,
+	"ContextDeadlineIsForwarded":      policy.EvaluateContextDeadlineIsForwarded,
+	"RepositoryResultIsIsolated":      policy.EvaluateRepositoryResultIsIsolated,
+	"RecoveredMetadataIsInitialized":  policy.EvaluateRecoveredMetadataIsInitialized,
+	"WorkerStopsOnCancellation":       policy.EvaluateWorkerStopsOnCancellation,
+	"ResourceReleaseIsReported":       policy.EvaluateResourceReleaseIsReported,
+	"DispatchPriorityIsStable":        policy.EvaluateDispatchPriorityIsStable,
 }
 
 func Rules() []string {

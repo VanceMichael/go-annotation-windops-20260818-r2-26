@@ -238,6 +238,7 @@ func TestTenantBoundaryRejectsMixedResults(t *testing.T) {
 }
 func TestContextDeadlineRequiresCancellationPropagation(t *testing.T) {
 	ctx := baseline()
+	check(t).allowed(EvaluateContextDeadlineIsForwarded(ctx))
 	ctx.Flags["cancel_propagates"] = false
 	checkDenied(t, "cancel_not_forwarded").denied(EvaluateContextDeadlineIsForwarded(ctx))
 }

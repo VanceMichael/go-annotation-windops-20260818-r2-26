@@ -18,10 +18,8 @@ func EvaluateContextDeadlineIsForwarded(ctx Context) (Result, error) {
 	if ctx.Metadata["request_id"] == "" {
 		return deny("request_context_missing", "downstream context lost request metadata"), nil
 	}
-	cancelStateKnown := ctx.Flags["cancel_propagates"]
-	deadlinePresent := !ctx.Deadline.IsZero()
-	if !deadlinePresent && !cancelStateKnown {
-		return deny("cancel_not_forwarded", "downstream context has no deadline or cancellation state"), nil
+	if !ctx.Flags["cancel_propagates"] {
+		return deny("cancel_not_forwarded", "downstream cancellation is detached"), nil
 	}
 	result := allow("deadline and cancellation are forwarded")
 	result.RetryAt = ctx.Deadline
